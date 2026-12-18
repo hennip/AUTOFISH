@@ -24,6 +24,9 @@ model{
         }
         pE[1:Necho[r,y],s,r,y]~ddirich(alphaE[1:Necho[r,y],s,r,y])
         alphaE[1:Necho[r,y],s,r,y]<-propA[1:Necho[r,y],r,y]*N[s,r,y]*etaE[s,y]#etaE[s,r,y]
+        # etaE : kuinka paljon voidaan tämän N:n perusteella päätellä
+        etaE[s,y]~logitN(mu[s], tau)
+        N(0,sd=1.75) # vastaa 0-1 tasajakaumaa?
       }
     }
   }

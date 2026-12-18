@@ -4,7 +4,7 @@ source("00-basics/packages-and-paths.R")
 # Define time series for data
 Nspecies<-4
 
-rec2<-T # Use north/south division
+rec2<-F # Use north/south division
 if(rec2==T){
   Nrec<-2
 }else{
@@ -14,7 +14,8 @@ if(rec2==T){
 min_year<-2020
 max_year<-2025
 Nyears=length(min_year:max_year)
-model_data<-str_c("_Snew100_rec2_",min_year,"-",max_year)
+#model_data<-str_c("_Snew100_rec2_",min_year,"-",max_year)
+model_data<-str_c("_",min_year,"-",max_year)
 source("01-data/workflow-data-bayesmodel.R")
 
 
@@ -24,9 +25,9 @@ source("01-data/workflow-data-bayesmodel.R")
 #source("03-bayesian-model/model_20.R")
 #source("03-bayesian-model/model_20_wAge.R")
 
-source("03-bayesian-model/model_20_pS.R")
 #source("03-bayesian-model/model_20_Nunif.R")
-source("03-bayesian-model/model_20_Nunif_EtaEsy.R")
+#source("03-bayesian-model/model_20_Nunif_EtaEsy.R")
+source("03-bayesian-model/model_20_Nunif_EtaEsy_logitN.R")
 
 #source("03-bayesian-model/model_20_EtaEsy_CVnasc.R")
 #source("03-bayesian-model/model_20_EtaEsy_CVnasc_qLsimple.R")

@@ -62,7 +62,7 @@ if(computer_name=="es_laptop"){
 if(computer_name=="hp_kala1"){
   pathA_GRAHS<-"../../dat/AUTOFISH/GRAHS/Acoustic/"
   pathB_GRAHS<-"../../dat/AUTOFISH/GRAHS/Biotic/"
-  path_output<-"../out/"
+  path_output_GRAHS<-path_output<-"../out/"
 }
 
 

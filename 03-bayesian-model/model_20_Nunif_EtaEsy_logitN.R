@@ -1,6 +1,6 @@
 
-modelname<-"GRAHS20_Nunif_EtaEsy"
-GRAHS_model<-GRAHS20_Nunif_EtaEsy<-"
+modelname<-"GRAHS20_Nunif_EtaEsy_logitN"
+GRAHS_model<-GRAHS20_Nunif_EtaEsy_logitN<-"
 model{
 
   # Annual abundances
@@ -25,8 +25,8 @@ model{
         pE[1:Necho[r,y],s,r,y]~ddirich(alphaE[1:Necho[r,y],s,r,y])
         alphaE[1:Necho[r,y],s,r,y]<-propA[1:Necho[r,y],r,y]*N[s,r,y]*etaE[s,y]#etaE[s,r,y]
         # etaE : kuinka paljon voidaan tämän N:n perusteella päätellä
-        etaE[s,y]~logitN(mu[s], tau)
-        N(0,sd=1.75) # vastaa 0-1 tasajakaumaa?
+        #etaE[s,y]~logitN(mu[s], tau)
+        #N(0,sd=1.75) # vastaa 0-1 tasajakaumaa?
       }
     }
   }
@@ -172,7 +172,9 @@ model{
     #etaE[s]~dunif(0.001,1)    # Spatial overdispersion within rectangles
      for(y in 1:Nyears){
     #   for(r in 1:Nrec){
-         etaE[s,y]~dunif(0.001,1)    # Spatial overdispersion within rectangles
+          X[s,y]~dnorm(0,1/(pow(1.75,2)))  # This corresponds roughly U(0.1) on logit scale but should sample better
+          logit(etaE[s,y])<-X[s,y]
+         #etaE[s,y]~dunif(0.001,1)    # Spatial overdispersion within rectangles
     #   }
      }
   }

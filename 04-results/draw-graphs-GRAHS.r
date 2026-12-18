@@ -30,6 +30,7 @@ source("01-data/workflow-data-bayesmodel.R")
 load(paste0(path_output_GRAHS,"GRAHS20_Nunif_EtaEsy_Snew100_2020-2025.RData")) # Miksaantumiselle tapahtuu outoja 2M jälkeen
 #load(paste0(path_output_GRAHS,"GRAHS20_EtaEsy_CVnasc_2020-2025.RData"))
 
+load(paste0(path_output_GRAHS,"GRAHS20_Nunif_EtaEsy_Snew100_rec2_2020-2025.RData"))
 
 ################################################################################
 # DIAGNOSTICS: TRACES
@@ -95,7 +96,9 @@ summary(run, var="etaR")
 plot(run, var="Ntot")
 windows(record = T)
 plot(run, var="eta")
-plot(run, var="etaS")
+plot(run, var="etaG")
+plot(run, var="etaL")
+plot(run, var="etaL")
 plot(run, var="cv_nasc")
 
 summary(run, var="N[3,2,1]")
@@ -118,7 +121,7 @@ summary(run, var="qS[4,4,6]")
 
 
 chains<-as.mcmc(run)
-#chains<-window(chains, start=200000)
+chains<-window(chains, start=100000)
 
 # Predicted nasc
 for(i in 2772:2795){

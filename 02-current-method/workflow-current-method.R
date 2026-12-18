@@ -19,8 +19,8 @@ source("00-basics/packages-and-paths.R")
 choose_year<-2020
 quadrants<-T
 
-for( y in 2020:2025){
-  choose_year<-y
+#for( y in 2020:2025){
+#  choose_year<-y
 # Define paths 
 #pathA<- # Path for acoustic data
 #pathB<-pathA # Path for trawl data, if different than pathA
@@ -43,8 +43,8 @@ for( y in 2020:2025){
 # =================================
 # countries. The age length key's are formulated on ICES SD basis
 #countries<-"all"
-countries<-"GRAHS"
-#countries<-"EE"
+#countries<-"GRAHS"
+countries<-"EE"
 
 Ncountries<-length(countries)
 

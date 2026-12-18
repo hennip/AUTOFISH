@@ -9,7 +9,6 @@
 ################################################################################
 # rm(list = ls())
 
-if
 
 ###########################
 # Workflow for taking into account rectangles that split between 2 ICES sub divisions:
